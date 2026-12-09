@@ -1,0 +1,10 @@
+[package]
+name = "envelopifc-core"
+description = "Логіка застосунку без UI: документ, статистика, опис об'єктів"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+envelopifc-step = { path = "../step" }
+envelopifc-ifc = { path = "../ifc" }

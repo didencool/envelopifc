@@ -1,0 +1,8 @@
+[package]
+name = "envelopifc-step"
+description = "Читач STEP Physical File (ISO 10303-21), у якому зберігається IFC"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
