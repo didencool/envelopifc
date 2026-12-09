@@ -1,6 +1,6 @@
 [package]
 name = "envelopifc-cli"
-description = "Перший інтерфейс: консольний переглядач IFC"
+description = "Перший інтерфейс: консольний переглядач"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -11,4 +11,3 @@ path = "src/main.rs"
 
 [dependencies]
 envelopifc-core = { path = "../core" }
-envelopifc-ifc = { path = "../ifc" }

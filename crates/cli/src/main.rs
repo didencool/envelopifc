@@ -1,20 +1,35 @@
 use envelopifc_core::Document;
-use envelopifc_ifc::Node;
+use envelopifc_core::model::{Item, Node};
+
+fn label(kind: &str, id: &str, name: Option<&str>) -> String {
+    match name {
+        Some(n) if n != id => format!("{kind} {n} [{id}]"),
+        _ => format!("{kind} [{id}]"),
+    }
+}
 
 fn print_node(n: &Node, depth: usize) {
     let pad = "  ".repeat(depth);
-    println!("{pad}{} #{} {}", n.ifc_type, n.id, n.name.as_deref().unwrap_or(""));
-    for el in &n.elements {
-        println!("{pad}  · {} #{} {}", el.ifc_type, el.id, el.name.as_deref().unwrap_or(""));
+    println!("{pad}{}", label(&n.kind, &n.id, n.name.as_deref()));
+    for it in &n.items {
+        println!("{pad}  · {}", label(&it.kind, &it.id, it.name.as_deref()));
     }
     for c in &n.children {
         print_node(c, depth + 1);
     }
 }
 
+fn print_props(kind: &str, id: &str, name: Option<&str>, props: &[envelopifc_core::model::Prop]) {
+    println!("{}", label(kind, id, name));
+    for p in props {
+        println!("  {:<16} {}", p.name, p.value);
+    }
+}
+
 fn main() {
-    let Some(path) = std::env::args().nth(1) else {
-        eprintln!("Використання: envelopifc <файл.ifc>");
+    let mut args = std::env::args().skip(1);
+    let Some(path) = args.next() else {
+        eprintln!("Використання: envelopifc <файл.ifc|файл.json> [id елемента]");
         std::process::exit(2);
     };
     let doc = match Document::open(&path) {
@@ -24,16 +39,33 @@ fn main() {
             std::process::exit(1);
         }
     };
+    let project = &doc.project;
 
-    println!("Схема: {}", doc.schema().unwrap_or_else(|| "невідома".into()));
-    println!("Сутностей: {}", doc.file.entities.len());
+    // Другий аргумент — id елемента чи вузла: показати його властивості.
+    if let Some(id) = args.next() {
+        if let Some(it) = project.find_item(&id) {
+            let it: &Item = it;
+            print_props(&it.kind, &it.id, it.name.as_deref(), &it.props);
+        } else if let Some(n) = project.find_node(&id) {
+            print_props(&n.kind, &n.id, n.name.as_deref(), &n.props);
+        } else {
+            eprintln!("Нічого не знайдено за id «{id}»");
+            std::process::exit(1);
+        }
+        return;
+    }
+
+    println!("Формат: {}", project.format);
+    if let Some(name) = &project.name {
+        println!("Проєкт: {name}");
+    }
+    for p in &project.info {
+        println!("{}: {}", p.name, p.value);
+    }
     println!("\nНайчисленніші типи:");
-    for (name, n) in doc.type_counts().iter().take(10) {
-        println!("  {n:>7}  {name}");
+    for (kind, n) in doc.kind_counts().iter().take(10) {
+        println!("  {n:>5}  {kind}");
     }
     println!("\nСтруктура:");
-    match &doc.tree {
-        Some(root) => print_node(root, 0),
-        None => println!("  (IfcProject не знайдено)"),
-    }
+    print_node(&project.root, 0);
 }

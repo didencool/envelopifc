@@ -1,11 +1,13 @@
-[package]
-name = "envelopifc"
-version = "0.1.0"
-edition = "2021"
-
 [workspace]
 resolver = "3"
-members = ["crates/step", "crates/ifc", "crates/core", "crates/cli"]
+members = [
+    "crates/model",
+    "crates/step",
+    "crates/ifc",
+    "crates/creabim",
+    "crates/core",
+    "crates/cli",
+]
 
 [workspace.package]
 version = "0.1.0"

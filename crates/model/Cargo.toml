@@ -1,0 +1,8 @@
+[package]
+name = "envelopifc-model"
+description = "Нейтральна модель проєкту: спільна для всіх форматів і всіх інтерфейсів"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]

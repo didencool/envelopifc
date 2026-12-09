@@ -1,9 +1,10 @@
 [package]
 name = "envelopifc-ifc"
-description = "Модель IFC поверх STEP: просторова структура, імена, зв'язки"
+description = "Читач IFC: перетворює STEP-файл на нейтральну модель"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 
 [dependencies]
 envelopifc-step = { path = "../step" }
+envelopifc-model = { path = "../model" }

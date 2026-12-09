@@ -1,10 +1,12 @@
 [package]
 name = "envelopifc-core"
-description = "Логіка застосунку без UI: документ, статистика, опис об'єктів"
+description = "Логіка застосунку без UI: відкриття файлів різних форматів у нейтральну модель"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 
 [dependencies]
+envelopifc-model = { path = "../model" }
 envelopifc-step = { path = "../step" }
 envelopifc-ifc = { path = "../ifc" }
+envelopifc-creabim = { path = "../creabim" }

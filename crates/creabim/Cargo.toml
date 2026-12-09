@@ -1,0 +1,10 @@
+[package]
+name = "envelopifc-creabim"
+description = "Читач CreaBIM JSON (.creabim.json) у нейтральну модель"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+envelopifc-model = { path = "../model" }
+serde_json = { version = "1", features = ["preserve_order"] }
